@@ -1,0 +1,10 @@
+# The Vercel project is the Next.js site only. The API deploys to Fly.io from backend/.
+backend/
+docs/
+_reference/
+.hallmark/
+.env*
+!.env.local.example
+*.db
+*.db-*
+tsconfig.tsbuildinfo

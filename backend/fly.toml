@@ -1,0 +1,38 @@
+# Gi Terminal API on Fly.io. The app name is not committed: pass it at deploy time from backend/:
+#   fly deploy --app <your-app> --ha=false
+# One machine only: SQLite and the in-process cache cannot be shared between machines.
+primary_region = "gru"
+
+[env]
+  AUTH_DB_PATH = "/data/gi.db"
+  DOCS_ENABLED = "false"
+  TRUST_PROXY = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Always on: the background refresh keeps the Painel ready, and a cold start would take ~1 min.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[mounts]]
+  source = "gi_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

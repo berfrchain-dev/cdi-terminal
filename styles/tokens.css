@@ -1,0 +1,146 @@
+/* Gi design tokens. The single source for every colour and face in the terminal.
+ * Brand: rosé #A95C68 on pure white #FFFFFF. Components and charts read these through
+ * var(); components/terminal/lib/theme-config.ts only points at them. */
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+  --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem;
+  --text-display: 1.728rem;
+  --text-section: 1.2rem;
+  --text-title: 1rem;
+  --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Brand, fixed in both modes: the logo is always rosé on white. */
+  --color-brand: #a95c68;
+  --color-brand-paper: #ffffff;
+
+  /* Light: "porcelain". Neutrals carry a trace of the rosé so the whole screen belongs to the
+   * brand, while the data colours stay cool and unambiguous.
+   * Contrast on paper-2 (#FAF7F6): ink 16.1, muted 4.8, interactive 7.1, positive 5.0, negative 5.5. */
+  --color-paper: #ffffff;
+  --color-paper-2: #faf7f6;
+  --color-paper-3: #f2eceb;
+  --color-ink: #1f1a1c;
+  --color-ink-2: #4a4245;
+  --color-muted: #766b6f;
+  --color-rule: #ece4e3;
+  --color-rule-2: #dcd1d0;
+  /* Rosé is the brand: logo, the open tab, the masthead mark, text selection. It reads as
+   * "red = down" on a market screen, so it never marks data or a price move. */
+  --color-accent: #a95c68;
+  --color-accent-soft: #f7edef;
+  --color-accent-ink: #ffffff;
+  /* Petrol blue: interactive state and the primary data series; the cool partner of rosé. */
+  --color-interactive: #285a6e;
+  --color-interactive-soft: #e8f0f2;
+  --color-interactive-ink: #ffffff;
+  --color-focus: #285a6e;
+  --color-positive: #1b7a4a;
+  --color-positive-soft: #e6f3eb;
+  --color-negative: #be2a3c;
+  --color-negative-soft: #fbebed;
+  --color-warning: #94600f;
+  --color-error: #be2a3c;
+  --color-success: #1b7a4a;
+  /* Chart series, in order of use: petrol, pale petrol, warm grey, green. */
+  --color-chart-1: #285a6e;
+  --color-chart-2: #94b8c6;
+  --color-chart-3: #c9bfc1;
+  --color-chart-4: #1b7a4a;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display",
+    "Segoe UI", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text",
+    "Segoe UI", system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  /* Identity face (Archivo, semi-condensed) for navigation and brand headings only. */
+  --font-nav: var(--font-archivo), var(--font-body);
+  --display-weight: 600;
+
+  /* Panel: deep "ameixa" (aubergine), the brand's dark register. Sign-in and the Painel
+   * masthead; same in both modes. Muted on panel 7.8, accent on panel 8.8. */
+  --color-panel: #22171c;
+  --color-panel-2: #2d2026;
+  --color-panel-ink: #f7f1f2;
+  --color-panel-muted: #bba9af;
+  --color-panel-rule: #3d2e35;
+  --color-panel-accent: #e3aab4;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 1px 2px rgb(34 23 28 / 0.04), 0 0 0 1px var(--color-rule);
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.12);
+  --tracking-display: -0.02em;
+}
+
+/* Dark. The terminal toggles .dark on <body>; warm near-black, rosé and petrol lifted for 7:1+. */
+.dark {
+  --color-paper: #120e10;
+  --color-paper-2: #1b1618;
+  --color-paper-3: #282124;
+  --color-ink: #f6f1f2;
+  --color-ink-2: #d8cdd0;
+  --color-muted: #a3969a;
+  --color-rule: #2c2427;
+  --color-rule-2: #3c3236;
+  --color-accent: #dda3ad;
+  --color-accent-soft: #3a2328;
+  --color-accent-ink: #120e10;
+  --color-interactive: #8ec1d3;
+  --color-interactive-soft: #19282e;
+  --color-interactive-ink: #120e10;
+  --color-focus: #8ec1d3;
+  --color-positive: #52c384;
+  --color-positive-soft: #15291d;
+  --color-negative: #ff7383;
+  --color-negative-soft: #35181d;
+  --color-warning: #e0a44a;
+  --color-error: #ff7383;
+  --color-success: #52c384;
+  --color-chart-1: #8ec1d3;
+  --color-chart-2: #4a7484;
+  --color-chart-3: #5e5458;
+  --color-chart-4: #52c384;
+  --color-panel: #2b1c23;
+  --color-panel-2: #38262e;
+  --color-panel-rule: #48333c;
+  --shadow-card: 0 0 0 1px var(--color-rule);
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
+}
