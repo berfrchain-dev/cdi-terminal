@@ -1,4 +1,4 @@
-# Gi Terminal
+# CDI Terminal
 
 A view-only market terminal for Brazilian interest rates, FX and capital flows, with global
 markets and news alongside. It is built for people who need to read the market quickly, not to
